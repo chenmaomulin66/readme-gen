@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "readme-gen"
+version = "1.0.0"
+description = "Generate high-quality README.md for any project using AI"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "QClaw", email = "qclaw@example.com"},
+]
+keywords = ["readme", "generator", "ai", "github", "documentation", "cli"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Documentation",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "openai>=1.0.0",
+    "anthropic>=0.20.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.1.0"]
+
+[project.scripts]
+readme-gen = "src.main:main"
+
+[project.urls]
+Homepage = "https://github.com/qclaw/readme-gen"
+Repository = "https://github.com/qclaw/readme-gen"
+Issues = "https://github.com/qclaw/readme-gen/issues"
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
